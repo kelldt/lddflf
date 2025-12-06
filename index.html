@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morphoshoes - Магазин брендовой обуви</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">Morphoshoes</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="brands.html">Бренды</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+            <button class="cart-button" onclick="openCart()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-7-4h7a1 1 0 0 0 .97-.757l2.47-9.864A1 1 0 0 0 18.47 4H5.999L5.2 2H2v2h2l3.6 12H16"></path>
+                </svg>
+                <span id="cart-counter">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Премиальная обувь для ценителей стиля</h1>
+            <p>Откройте для себя коллекцию эксклюзивной брендовой обуви</p>
+            <a href="catalog.html" class="cta-button">Смотреть каталог</a>
+        </section>
+
+        <section class="featured-products">
+            <h2>Популярные модели</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./images/general/airmax.jpg" alt="Nike Air Max">
+                    </div>
+                    <h3>Nike Air Max</h3>
+                    <p class="price">12 999 ₽</p>
+                    <div class="product-sizes">
+                        <span>40</span>
+                        <span>41</span>
+                        <span>42</span>
+                        <span>43</span>
+                        <span>44</span>
+                    </div>
+                    <button class="buy-button">Купить</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./images/general/adidasboost.jpg" alt="Adidas Boost">
+                    </div>
+                    <h3>Adidas Boost</h3>
+                    <p class="price">11 499 ₽</p>
+                    <div class="product-sizes">
+                        <span>39</span>
+                        <span>40</span>
+                        <span>41</span>
+                        <span>42</span>
+                        <span>43</span>
+                    </div>
+                    <button class="buy-button">Купить</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./images/general/pumarsx.png" alt="Puma RS-X">
+                    </div>
+                    <h3>Puma RS-X</h3>
+                    <p class="price">10 999 ₽</p>
+                    <div class="product-sizes">
+                        <span>38</span>
+                        <span>39</span>
+                        <span>40</span>
+                        <span>41</span>
+                        <span>42</span>
+                    </div>
+                    <button class="buy-button">Купить</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="brands">
+            <h2>Наши бренды</h2>
+            <div class="brand-list">
+                <a href="brands.html#nike" class="brand">Nike</a>
+                <a href="brands.html#adidas" class="brand">Adidas</a>
+                <a href="brands.html#puma" class="brand">Puma</a>
+                <a href="brands.html#newbalance" class="brand">New Balance</a>
+                <a href="brands.html#reebok" class="brand">Reebok</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-overlay" onclick="closeCart()"></div>
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h2>Корзина</h2>
+            <button class="cart-close" onclick="closeCart()">×</button>
+        </div>
+        
+        <div id="cart-empty" class="cart-empty">
+            <p>Ваша корзина пуста</p>
+        </div>
+
+        <div id="cart-content" style="display: none;">
+            <div id="cart-items" class="cart-items">
+                <!-- Cart items will be added here dynamically -->
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span class="cart-total-label">Итого:</span>
+                    <span id="cart-total" class="cart-total-amount">0 ₽</span>
+                </div>
+
+                <form id="checkout-form" class="checkout-form">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Адрес доставки</label>
+                        <input type="text" id="address" name="address" required>
+                    </div>
+                </form>
+
+                <button class="checkout-button" onclick="checkout()">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация корзины
+            if (typeof cart === 'undefined') {
+                window.cart = new Cart();
+            }
+
+            // Добавляем data-product-id для всех карточек товаров
+            document.querySelectorAll('.product-card').forEach((card, index) => {
+                card.dataset.productId = 'featured-' + (index + 1);
+            });
+
+            // Добавляем обработчики для выбора размера
+            document.querySelectorAll('.product-sizes span').forEach(span => {
+                span.addEventListener('click', function() {
+                    const parent = this.closest('.product-sizes');
+                    parent.querySelector('span.selected')?.classList.remove('selected');
+                    this.classList.add('selected');
+                });
+            });
+
+            // Добавляем обработчики для кнопок "Купить"
+            document.querySelectorAll('.buy-button').forEach(button => {
+                button.setAttribute('onclick', 'addToCart(this)');
+            });
+
+            // Обновляем UI корзины при загрузке страницы
+            cart.updateCartUI();
+        });
+    </script>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>Email: info@morphoshoes.ru</p>
+                <p>Телефон: +7 (000) 000-00-00</p>
+            </div>
+            <div class="footer-section">
+                <h4>Адрес</h4>
+                <p>г. Москва, ул. Модная, 1</p>
+            </div>
+            <div class="footer-section">
+                <h4>Социальные сети</h4>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">VKontakte</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
